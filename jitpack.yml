@@ -1,0 +1,4 @@
+jdk:
+  - openjdk21
+install:
+  - cd iris-client && chmod +x gradlew && ./gradlew :iris-sdk:publishToMavenLocal

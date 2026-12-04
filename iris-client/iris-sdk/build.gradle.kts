@@ -1,3 +1,4 @@
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -30,8 +31,27 @@ kotlin {
         }
     }
 
+    compilerOptions {
+        freeCompilerArgs.add("-Xexpect-actual-classes")
+    }
+
+    @OptIn(ExperimentalKotlinGradlePluginApi::class)
+    applyDefaultHierarchyTemplate {
+        common {
+            group("jvmCommon") {
+                withAndroidTarget()
+                withJvm()
+            }
+        }
+    }
+
     sourceSets {
         val desktopMain = getByName("desktopMain")
+        val jvmCommonMain by getting {
+            dependencies {
+                compileOnly(libs.socket.io.client)
+            }
+        }
 
         commonMain.dependencies {
             implementation(libs.kotlinx.coroutines.core)
@@ -49,9 +69,16 @@ kotlin {
             implementation(libs.koin.core)
         }
 
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.ktor.client.mock)
+        }
+
         androidMain.dependencies {
             implementation(libs.kotlinx.coroutines.android)
             implementation(libs.ktor.client.okhttp)
+            implementation(libs.androidx.core.ktx)
             implementation(libs.androidx.work.runtime.ktx)
             val socketIo = libs.socket.io.client.get()
             implementation("${socketIo.group}:${socketIo.name}:${socketIo.version}") {

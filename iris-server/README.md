@@ -1,4 +1,4 @@
-[English](README.md) | [فارسی](README.fa.md)
+[English](README.md) | [فارسی](README.fa.md) · [Root Project](../README.md) · [Client (`iris-client`)](../iris-client/README.md)
 
 # Iris (`iris-server`)
 
@@ -194,6 +194,26 @@ socket.on('push', (message) => {
     console.log('Ack response:', res);
   });
 });
+```
+
+#### `push` Event Payload
+
+```json
+{
+  "messageId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+  "notificationId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+  "title": "Order Confirmed",
+  "body": "Your package #4921 is on its way!",
+  "payload": { "orderId": "4921", "screen": "orders" },
+  "priority": "HIGH",
+  "timestamp": "2026-12-04T15:00:00.000Z"
+}
+```
+
+#### `ack` Callback Response
+
+```json
+{ "acknowledged": true, "messageId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc" }
 ```
 
 ---

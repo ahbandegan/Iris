@@ -1,4 +1,4 @@
-[English](README.md) | [فارسی](README.fa.md)
+[English](README.md) | [فارسی](README.fa.md) · [ریشه پروژه](../README.fa.md) · [کلاینت (`iris-client`)](../iris-client/README.fa.md)
 
 # آیریس (`iris-server`)
 
@@ -194,6 +194,26 @@ socket.on('push', (message) => {
     console.log('Ack response:', res);
   });
 });
+```
+
+#### ساختار Payload رویداد `push`
+
+```json
+{
+  "messageId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+  "notificationId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+  "title": "تایید سفارش",
+  "body": "بسته شماره 4921 ارسال شد!",
+  "payload": { "orderId": "4921", "screen": "orders" },
+  "priority": "HIGH",
+  "timestamp": "2026-12-04T15:00:00.000Z"
+}
+```
+
+#### پاسخ رویداد `ack`
+
+```json
+{ "acknowledged": true, "messageId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc" }
 ```
 
 ---
